@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Stokko</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div class="brand"><h2>stokko<span>.</span></h2><p>Inventory Management</p></div>
+    <nav class="sidebar-nav">
+      <a href="/index.js" class="active"><span>▦</span> Dashboard</a>
+      <a href="/products.js"><span>▤</span> Products</a>
+      <a href="/add_product.js"><span>＋</span> Add Product</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-profile">
+        <div class="user-avatar"><%= clean(userName).charAt(0).toUpperCase() %></div>
+        <div><strong><%= clean(userName) %></strong><small>Administrator</small></div>
+      </div>
+      <a href="/logout.js" class="logout-link">↪ Logout</a>
+    </div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div><h1>Dashboard</h1><p>Welcome back! Here's your inventory overview.</p></div>
+      <a href="/add_product.js" class="primary-button">+ Add Product</a>
+    </header>
+    <section class="stats-grid">
+      <div class="stat-card"><div class="stat-icon blue">▤</div><p>Total Products</p><h2><%= Number(totalProducts).toLocaleString() %></h2><small>Registered products</small></div>
+      <div class="stat-card"><div class="stat-icon green">▦</div><p>Total Stock</p><h2><%= Number(totalStock).toLocaleString() %></h2><small>Available units</small></div>
+      <div class="stat-card"><div class="stat-icon orange">⚠</div><p>Low Stock Items</p><h2><%= Number(lowStock).toLocaleString() %></h2><small>10 or fewer units</small></div>
+      <div class="stat-card"><div class="stat-icon purple">₱</div><p>Inventory Value</p><h2>₱<%= Number(totalValue).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></h2><small>Total stock value</small></div>
+    </section>
+    <section class="content-card">
+      <div class="section-header"><div><h2>Recent Products</h2><p>Recently added inventory items</p></div><a href="/products.js" class="view-all">View All →</a></div>
+      <div class="table-container"><table>
+        <thead><tr><th>Product Name</th><th>SKU</th><th>Category</th><th>Quantity</th><th>Price</th><th>Status</th></tr></thead>
+        <tbody>
+        <% if (recentProducts.length) { %>
+          <% recentProducts.forEach(product => { %>
+            <tr><td><img class="recent-product-image" src="<%= clean(product.image_url || "/cpu.svg") %>" alt=""><strong><%= clean(product.product_name) %></strong></td><td><%= clean(product.sku) %></td><td><%= clean(product.category) %></td><td><%= product.quantity %></td><td>₱<%= Number(product.price).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td><td><span class="status <%= product.quantity <= 10 ? "low" : "available" %>"><%= product.quantity <= 10 ? "Low Stock" : "Available" %></span></td></tr>
+          <% }) %>
+        <% } else { %><tr><td colspan="6" class="empty-state">No products available yet.<br><br><a href="/add_product.js">Add your first product</a></td></tr><% } %>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="quick-actions">
+      <h2>Quick Actions</h2>
+      <div class="action-grid">
+        <a href="/add_product.js" class="action-card"><span>＋</span><div><h3>Add Product</h3><p>Register a new inventory item.</p></div></a>
+        <a href="/products.js" class="action-card"><span>▤</span><div><h3>Manage Products</h3><p>View and manage your inventory.</p></div></a>
+      </div>
+    </section>
+    <footer><p>© <%= new Date().getFullYear() %> Stokko Inventory Management System.</p></footer>
+  </main>
+</div>
+</body>
+</html>

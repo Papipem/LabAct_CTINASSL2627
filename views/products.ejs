@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | Stokko</title><link rel="stylesheet" href="/style.css">
+</head>
+<body><div class="container">
+  <header><h1>Stokko</h1><nav><a href="/index.js">Dashboard</a><a href="/products.js">Products</a><a href="/add_product.js">Add Product</a><a href="/logout.js">Logout</a></nav></header>
+  <main>
+    <div class="page-header"><h2>Product Management</h2><a href="/add_product.js" class="btn">+ Add Product</a></div>
+    <% if (success) { %><p class="success"><%= success === "deleted" ? "Product deleted." : "Product saved successfully." %></p><% } %>
+    <% if (error) { %><p class="error">Unable to delete product.</p><% } %>
+    <form method="GET" action="/products.js" class="search-form">
+      <input type="text" name="search" placeholder="Search product name, SKU, or category..." value="<%= clean(search) %>">
+      <button type="submit">Search</button><a href="/products.js">Clear</a>
+    </form>
+    <div class="table-container"><table><thead><tr><th>ID</th><th>Image</th><th>Product Name</th><th>SKU</th><th>Category</th><th>Quantity</th><th>Price</th><th>Supplier</th><th>Actions</th></tr></thead><tbody>
+      <% if (products.length) { %>
+        <% products.forEach(product => { %>
+          <tr>
+            <td><%= product.id %></td>
+            <td><img class="product-image" src="<%= clean(product.image_url || "/cpu.svg") %>" alt="<%= clean(product.product_name) %>"></td>
+            <td><%= clean(product.product_name) %></td>
+            <td><%= clean(product.sku) %></td>
+            <td><%= clean(product.category) %></td>
+            <td><%= product.quantity %></td>
+            <td>₱<%= Number(product.price).toFixed(2) %></td>
+            <td><%= clean(product.supplier || "") %></td>
+            <td>
+              <a href="/edit_product.js?id=<%= product.id %>">Edit</a>
+              <form action="/delete_product.js" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this product?');">
+                <input type="hidden" name="id" value="<%= product.id %>">
+                <button type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      <% } else { %>
+        <tr><td colspan="9">No products found.</td></tr>
+      <% } %>
+    </tbody></table></div>
+  </main>
+</div></body></html>
